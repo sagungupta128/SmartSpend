@@ -1,0 +1,14 @@
+# Local H2 profile (MySQL compatibility mode) for offline verification when MySQL 3306 is stopped.
+spring:
+  datasource:
+    url: jdbc:h2:mem:smartspend;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:local_dev_only_jwt_secret_key_at_least_32_characters_long}
